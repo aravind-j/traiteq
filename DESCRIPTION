@@ -1,0 +1,27 @@
+Package: traiteq
+Type: Package
+Title: Discover Genotype Equivalence from Multi-Trait Characterization Data
+Version: 0.0.0.9000
+Authors@R: c(
+    person(given = "J.", family = "Aravind",
+           email = "j.aravind@icar.org.in",
+           role = c("aut", "cre"),
+		       comment = c(ORCID = "0000-0002-4791-442X")),
+    person("ICAR-NBGPR",
+           role = c("cph"),
+		       comment = c(url = "https://nbpgr.org.in/")))
+Description: Provides functions to equivalence testing for identification of 
+    probable/possible duplicates in Plant Genetic Resources (PGR) collections 
+    using multi-trait characterization data.
+Copyright: 2025-2026, ICAR-NBPGR
+License: GPL-2 | GPL-3
+Encoding: UTF-8
+LazyData: true
+RdMacros: mathjaxr,
+     Rdpack
+Depends:
+    R (>= 3.5.0)
+Imports: mathjaxr,
+     Rdpack
+Language: en-GB
+Config/roxygen2/version: 8.1.1

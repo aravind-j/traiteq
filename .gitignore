@@ -1,0 +1,9 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+RoughWork
+Release.R
+.Rproj.user/
+*.Rcheck/
+.DS_Store
