@@ -2,7 +2,8 @@
 % Please edit documentation in R/dwe.R
 \name{dwe}
 \alias{dwe}
-\title{Calculate Distribution Wise Equivalence (DWE) Criterion (\mjseqn{\theta})}
+\title{Calculate Distribution Wise Equivalence (DWE) Criterion
+(\mjseqn{\theta_{DWE}})}
 \usage{
 dwe(delta.sq, residual.var, check.var = 0, gxe.var = 0)
 }
@@ -40,9 +41,9 @@ randomized complete block design.
 
 When normally expected variance is considered to include the genetic
 variance estimated across a set of check genotypes along with the residual
-variance, DWE criterion (\mjseqn{\theta}) can be estimated as follows.
+variance, DWE criterion (\mjseqn{\theta_{DWE}}) can be estimated as follows.
 
-\mjsdeqn{\theta = \frac{\Delta_{ij}^2 + \sigma_C^2 + 2\sigma_E^2}{
+\mjsdeqn{\theta_{DWE} = \frac{\Delta_{ij}^2 + \sigma_C^2 + 2\sigma_E^2}{
 2 (\sigma_C^2 + \sigma_E^2) }}
 
 Where \mjseqn{\Delta_{ij}^2} is the difference between the means of the two
@@ -53,9 +54,9 @@ background natural variation.
 
 If, from multi-environment experiment data, the genotype-by-environment
 interaction variance \mjseqn{\sigma_{GE}^2} is also available, then
-\mjseqn{\theta} can be estimated as follows.
+\mjseqn{\theta_{DWE}} can be estimated as follows.
 
-\mjsdeqn{\theta = \frac{\Delta_{ij}^2 + \sigma_C^2 + 2(\sigma_E^2 +
+\mjsdeqn{\theta_{DWE} = \frac{\Delta_{ij}^2 + \sigma_C^2 + 2(\sigma_E^2 +
 \sigma_{GE}^2)}{2 (\sigma_C^2 + \sigma_E^2 + \sigma_{GE}^2) }}
 
 }
@@ -63,15 +64,15 @@ interaction variance \mjseqn{\sigma_{GE}^2} is also available, then
 \subsection{Residual-Only Repeatability Model}{
 
 When normally expected variance is considered to include only the residual
-variance, DWE criterion (\mjseqn{\theta}) can be estimated as follows.
+variance, DWE criterion (\mjseqn{\theta_{DWE}}) can be estimated as follows.
 
-\mjsdeqn{\theta = 1 + \frac{\Delta_{ij}^2 }{2\sigma_E^2}}
+\mjsdeqn{\theta_{DWE} = 1 + \frac{\Delta_{ij}^2 }{2\sigma_E^2}}
 
 If, from multi-environment experiment data, the genotype-by-environment
 interaction variance \mjseqn{\sigma_{GE}^2} is also available, then
-\mjseqn{\theta} can be estimated as follows.
+\mjseqn{\theta_{DWE}} can be estimated as follows.
 
-\mjsdeqn{\theta = 1 + \frac{\Delta_{ij}^2 }{2 (\sigma_E^2 + \sigma_{GE}^2)}}
+\mjsdeqn{\theta_{DWE} = 1 + \frac{\Delta_{ij}^2 }{2 (\sigma_E^2 + \sigma_{GE}^2)}}
 
 }
 }
