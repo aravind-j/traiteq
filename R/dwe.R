@@ -80,9 +80,10 @@ dwe <- function(delta.sq, residual.var, check.var = 0, gxe.var = 0) {
   denom <- 2 * (check.var + residual.var + gxe.var)
 
   # Avoid division by zero
-  if (denom <= 1e-12) {
-    denom <- 1e-12
+  if (any(denom <= 1e-12)) {
+  denom[denom <= 1e-12] <- 1e-12
   }
+
   return(num / denom)
 
 }
