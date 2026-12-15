@@ -53,45 +53,89 @@
 DrawGPQ <- function(delta, delta.se,
                     residual.ms, check.ms = 0, gxe.ms = 0,
                     residual.df, check.df = 0, gxe.df = 0,
-                    n.eff = 1, n.env = 1, R = 10000) {
+                    n.eff = 1, n.env = 1, R = 10000,
+                    alpha = 0.05) {
 
-  # GPQ for Mean Difference
+  # Mean Difference ----
+
+  ## Random standard normal draws
   Z <- rnorm(R, mean = 0, sd = 1)
+
+  ## Construct GPQ for the mean difference
   gpq.delta <- delta + Z * delta.se
   gpq.delta.sq <- gpq.delta^2
 
-  # GPQ for Residual Variance
-  UE <- rchisq(R, dr = residual.df)
+  # Residual Error Variance  ----
+
+  ## Random chi-square draws
+  UE <- rchisq(R, df = residual.df)
+
+  ## Construct GPQ for the errror variance
   gpq.residual.var <- (residual.ms * residual.df) / UE
 
-  # GPQ for Check Variance, if applicable
+  # Check Variance, if applicable   ----
   if (check.ms !=0 && check.df > 0) {
-    UR <- rchisq(R, df = check.df)
-    gpq.check.ms <- (check.ms * check.df) / UR
-    gpq.check.var <- pmax(0, (gpq.check.ms - gpq.residual.var) / n.eff)
+
+    ## Random chi-square draws
+    UC <- rchisq(R, df = check.df)
+
+    ## Construct GPQ for the check variance
+
+    ### Backround + Repeatability
+
+    gpq.check.ms <- (check.ms * check.df) / UC
+
+    # GxE Variance, if applicable   ----
+    if (gxe.ms != 0 && gxe.df > 0 && n.env > 1) {
+
+      ## Random chi-square draws
+      UGE <- rchisq(R, df = gxe.df)
+
+      ## Construct GPQ for the GxE Variance
+      gpq.gxe.ms <- (gxe.ms * gxe.df) / UGE
+      gpq.gxe.var <- pmax(0, (gpq.gxe.ms - gpq.residual.var) / n.env)
+
+      ### GPQ for the check Variance with GxE
+      gpq.check.var <- pmax(0, (gpq.check.ms - gpq.gxe.ms) / (n.eff * n.env))
+
+    } else {
+      gpq.gxe.var <- rep(0, R)
+
+      ### GPQ for the check Variance without GxE
+      gpq.check.var <- pmax(0, (gpq.check.ms - gpq.residual.var) / n.eff)
+    }
+
   } else {
+
+    ### Only repetability
     gpq.check.var <- rep(0, R)
   }
 
-  # GPQ for GxE Variance, if applicable
-  if (gxe.ms != 0 && gxe.df > 0 && n.env > 1) {
-    UGE <- rchisq(R, df = gxe.df)
-    gpq.gxe.ms <- (gxe.ms * gxe.df) / UGE
-    gpq.gxe.var <- pmax(0, (gpq.gxe.ms - gpq.residual.var) / n.env)
-  } else {
-    gpq.gxe.var <- rep(0, R)
-  }
 
-  # GPQ for DWE Criterion
-  gpq.theta <- numeric(R)
-  for (i in 1:R) {
-    gpq_theta[i] <- dwe(delta.sq = gpq.delta.sq[i],
-                        residual.var = gpq.residual.var[i],
-                        check.var = gpq.check.var[i],
-                        gxe.var = gpq.gxe.var[i])
-  }
 
-  return(list(gpq.theta = gpq.theta,
+  # GPQ for DWE Criterion ----
+  gpq.theta <- dwe(delta.sq = gpq.delta.sq,
+                   residual.var = gpq.residual.var,
+                   check.var = gpq.check.var,
+                   gxe.var = gpq.gxe.var)
+
+  # Extract theta_upp (100(1-alpha)% confidence limit)
+  theta.upp <- quantile(gpq.theta, probs = 1 - alpha, names = FALSE)
+
+  theta.point <- dwe(delta.sq = delta^2,
+                     residual.var = residual.ms,
+                     check.var = if (gxe.ms != 0 && gxe.df > 0 && n.env > 1) {
+                       # With GxE
+                       max(0, ((check.ms - gxe.ms)/(n.eff * n.env)))
+                     } else{
+                       # Without GxE
+                       max(0, ((check.ms - residual.ms)/n.eff))
+                     },
+                     gxe.var = max(0, ((gxe.ms - residual.ms)/n.eff)))
+
+  return(list(theta.upp = theta.upp,
+              gpq.theta = gpq.theta,
+              theta.point = theta.point,
               gpq.delta = gpq.delta,
               gpq.residual.var = gpq.residual.var,
               gpq.check.var = gpq.check.var,
