@@ -1,9 +1,11 @@
 .Rproj.user
-.Rhistory
 .RData
 .Ruserdata
 RoughWork
 Release.R
 .Rproj.user/
 *.Rcheck/
+.Rhistory
+.httr-oauth
 .DS_Store
+docs
